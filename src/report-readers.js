@@ -10,6 +10,11 @@ function bounded(statement,args,limit){
 }
 export function reportReaders(db){
  return {
+  shortlistRecords({at=Date.now(),days=7,limit=500}={}){
+   const [since,until]=bounds(at,days),data=bounded(db.prepare('SELECT body,created_at FROM selection_exposures WHERE created_at>=? AND created_at<=? ORDER BY created_at DESC,id DESC LIMIT ?'),[since,until,limit+1],limit);
+   const outcome=db.prepare('SELECT body,received_at FROM prospective_outcomes WHERE event_id=? AND received_at<=? ORDER BY received_at DESC,rowid DESC LIMIT 1');
+   const records=data.map(r=>{const body=JSON.parse(r.body),o=outcome.get(body.eventId,until);return {body,createdAt:r.created_at,outcome:o?JSON.parse(o.body):null,receivedAt:o?.received_at||null};});records.readCoverage={...data.readCoverage,days};return records;
+  },
   performanceForecasts(at=Date.now(),{days=null,limit=500}={}){
    const [since,until]=bounds(at,days),cutoff=new Date(at).toISOString();
    const data=bounded(db.prepare("SELECT f.body AS forecast,o.settled_at,o.body AS outcome FROM model_forecasts f LEFT JOIN outcomes o USING(event_id) WHERE json_extract(f.body,'$.start')>=? AND json_extract(f.body,'$.start')<=? ORDER BY f.frozen_at DESC LIMIT ?"),[since,until,limit+1],limit);
@@ -19,9 +24,9 @@ export function reportReaders(db){
    rows.readCoverage={...data.readCoverage,days};return rows;
   },
   shadowPairs({at=Date.now(),days=null,version=null,limit=300}={}){
-   const [since,until]=bounds(at,days),data=bounded(db.prepare(`SELECT event_id,created_at,${lean} AS body FROM shadow_runs WHERE json_extract(body,'$.scenario.start')>=? AND json_extract(body,'$.scenario.start')<=? AND (? IS NULL OR json_extract(body,'$.summary.modelVersion')=?) ORDER BY created_at DESC LIMIT ?`),[since,until,version,version,limit+1],limit);
-   const runQuery=db.prepare(`SELECT created_at,${lean} AS body FROM runs WHERE id=?`),outcomeQuery=db.prepare('SELECT received_at,body FROM prospective_outcomes WHERE event_id=? AND received_at<=? ORDER BY received_at DESC,rowid DESC LIMIT 1');
-   const rows=data.slice().reverse().map(r=>{const shadow={...JSON.parse(r.body),createdAt:r.created_at},a=runQuery.get(shadow.incumbentRunId||''),outcome=outcomeQuery.get(r.event_id,new Date(at).toISOString());return {eventId:r.event_id,shadow,incumbent:a?{...JSON.parse(a.body),createdAt:a.created_at}:null,outcome:outcome?JSON.parse(outcome.body):null,settledAt:outcome?.received_at};});rows.readCoverage={...data.readCoverage,days};return rows;
+   const [since,until]=bounds(at,days),data=bounded(db.prepare(`SELECT event_id,created_at,json_set(${lean},'$.marketComparisons',json_extract(body,'$.marketComparisons')) AS body FROM shadow_runs WHERE json_extract(body,'$.scenario.start')>=? AND json_extract(body,'$.scenario.start')<=? AND (? IS NULL OR json_extract(body,'$.summary.modelVersion')=?) ORDER BY created_at DESC LIMIT ?`),[since,until,version,version,limit+1],limit);
+   const runQuery=db.prepare(`SELECT id,created_at,${lean} AS body FROM runs WHERE id=?`),outcomeQuery=db.prepare('SELECT received_at,body FROM prospective_outcomes WHERE event_id=? AND received_at<=? ORDER BY received_at DESC,rowid DESC LIMIT 1');
+   const rows=data.slice().reverse().map(r=>{const shadow={...JSON.parse(r.body),createdAt:r.created_at},a=runQuery.get(shadow.incumbentRunId||''),outcome=outcomeQuery.get(r.event_id,new Date(at).toISOString());return {eventId:r.event_id,shadow,incumbent:a?{...JSON.parse(a.body),id:a.id,createdAt:a.created_at}:null,outcome:outcome?JSON.parse(outcome.body):null,settledAt:outcome?.received_at};});rows.readCoverage={...data.readCoverage,days};return rows;
   },
   matchedRecords(cutoff=new Date().toISOString(),{days=null,limit=12000,includeUpcoming=true,minimumProbability=null,selection=null}={}){
    if(minimumProbability!==null&&(!Number.isFinite(minimumProbability)||minimumProbability<0||minimumProbability>1)||selection!==null&&!['over','under','home','away'].includes(selection))throw new Error('Invalid probability audit filters');

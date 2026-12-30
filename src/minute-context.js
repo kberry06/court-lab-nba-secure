@@ -9,5 +9,5 @@ export function minuteContext(player,freeze){
  if(roles.length&&Date.parse(freeze)-Date.parse(roles[0].date+'T23:59:59Z')>14*86400000)flags.push('History older than 14 days');
  if(player.injury&&player.injury!=='Not listed')flags.push('Injury status listed');
  if(player.availability<1)flags.push('Reduced assumed availability');
- return {flags,injury:player.injury||'Unknown',availability:player.availability,roleMinutes:player.roleMinutes??null,sampleGames:player.sampleGames??null};
+ return {flags,injury:player.injury||'Unknown',availability:player.availability,roleMinutes:player.roleMinutes??null,allocatedMinutes:player.minutes??null,sampleGames:player.sampleGames??null};
 }

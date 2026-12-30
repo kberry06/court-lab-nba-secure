@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mostProbableSelections} from '../public/top-selections.js';
+import {mostProbableSelections,reviewDeliveredShortlist} from '../public/top-selections.js';
 import {selectionSlate,sydneyDate} from '../src/top-selections.js';
 import {createApp} from '../src/server.js';
 import {hashPassword} from '../src/auth.js';
@@ -8,14 +8,8 @@ import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 
-export function shortlistFixture(now=Date.parse('2026-11-21T12:00:00Z')){
- const teams=[1,2].map(id=>({id:'espn:team:'+id,name:id===1?'Home Team':'Away Team',players:Array.from({length:6},(_,i)=>({id:'espn:player:'+(id*100+i),name:['Alex Guard','Blake Forward','Casey Centre'][i%3]+' '+id,availability:1,recent:Array.from({length:5},()=>({points:20,rebounds:7,assists:5}))}))}));
- const scenario={availabilityEvidence:{policy:'official-injury-review-1',state:'verified',publishedAt:new Date(now-60000).toISOString(),receivedAt:new Date(now-60000).toISOString(),rosterReceivedAt:Object.fromEntries(teams.map(t=>[t.id,new Date(now-60000).toISOString()]))},id:'espn:game:100',demo:false,asOf:new Date(now-3600000).toISOString(),start:new Date(now+8*3600000).toISOString(),teams};
- const result={eventId:scenario.id,asOf:scenario.asOf,propSummaryVersion:2,generatedAt:new Date(now-60000).toISOString(),modelVersion:'test-latest',total:{mean:225},margin:{mean:5},players:scenario.teams.flatMap(t=>t.players.map(p=>({id:p.id,conditional:{points:{mean:20},rebounds:{mean:7},assists:{mean:5}}})))};
- const quote=(market,selection,line,p,playerId=null,providerMarket={total:'totals',spread:'spreads'}[market]||market)=>({source:'the-odds-api',ingestMethod:'approved-provider',sourceEventId:'provider-100',eventId:scenario.id,bookmaker:'sportsbet',snapshotId:'latest',observedAt:new Date(now-60000).toISOString(),receivedAt:new Date(now-50000).toISOString(),market,providerMarket,selection,line,price:1.9,modelProbability:p,expectedReturn:p*1.9-1,fairOdds:1/p,distributionValidated:false,eligible:true,period:'full_game',includesOvertime:true,...(playerId?{playerId,dnpRule:'void'}:{})});
- const quotes=[quote('total','over',220.5,.65),quote('total','under',220.5,.35),quote('spread','home',-3.5,.63),quote('spread','away',3.5,.37),quote('player_points','over',18.5,.78,'espn:player:100'),quote('player_points','under',18.5,.22,'espn:player:100'),quote('player_rebounds','over',6.5,.71,'espn:player:101'),quote('player_assists','over',4.5,.67,'espn:player:102')];
- return {scenario,result,quotes,quote,now};
-}
+import {shortlistFixture} from '../test-support/shortlist-fixture.js';
+
 test('top four main-line selections rank by probability, preserve Low prop confidence and exclude opposite sides',()=>{
  const f=shortlistFixture(),r=mostProbableSelections(f.quotes,f.result,f.scenario,{now:f.now});
  assert.deepEqual(r.selections.map(q=>q.modelProbability),[.78,.71,.67,.65]);assert.equal(r.available,5);
@@ -67,8 +61,10 @@ test('Sydney date groups cross the UTC date boundary and schedule status closes 
 test('selections API stays behind login, validates dates and returns the same four ranked selections as the matchup',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'nba-shortlist-')),{server,store}=createApp({dataDir:dir,passwordHash:hashPassword('test-long-password-for-shortlist'),autoCollect:false});await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;
  try{const f=shortlistFixture(Date.now()),game={id:100,datetime:f.scenario.start,status_state:'scheduled',home_team:{full_name:'Home Team'},visitor_team:{full_name:'Away Team'}};f.quotes.push(f.quote('player_pa','under',30.5,.85,'espn:player:100','player_points_assists'));store.saveCache('nba-schedule',{fetchedAt:f.scenario.asOf,games:[game]});store.saveScenario(f.scenario);store.record('runs',{scenario:f.scenario,summary:f.result,quotes:f.quotes},f.scenario.id);store.importQuotes(f.quotes);
-  assert.equal((await fetch(url+'/api/nba/selections')).status,401);
-  const login=await fetch(url+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'admin',password:'test-long-password-for-shortlist'})});assert.equal(login.status,200);const headers={cookie:login.headers.get('set-cookie').split(';')[0]},path='/api/nba/selections?date='+sydneyDate(game.datetime),response=await fetch(url+path,{headers});assert.equal(response.status,200);const data=await response.json();assert.equal(data.games[0].selections.length,4);assert.deepEqual(data.games[0].selections.map(q=>q.modelProbability),[.85,.71,.67,.65]);assert.equal(data.games[0].selections[0].relatedProps[0].modelProbability,.78);
+  assert.equal((await fetch(url+'/api/nba/selections')).status,401);assert.equal((await fetch(url+'/api/research/shortlist')).status,401);assert.equal((await fetch(url+'/api/research/default-count')).status,401);
+  const login=await fetch(url+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'admin',password:'test-long-password-for-shortlist'})});assert.equal(login.status,200);const headers={cookie:login.headers.get('set-cookie').split(';')[0]},path='/api/nba/selections?date='+sydneyDate(game.datetime),response=await fetch(url+path,{headers});assert.equal(response.status,200);const data=await response.json();assert.equal(data.games[0].selections.length,4);assert.deepEqual(data.games[0].selections.map(q=>q.modelProbability),[.85,.71,.67,.65]);assert.equal(data.games[0].selections[0].relatedProps[0].modelProbability,.78);const projected=await(await fetch(url+'/api/nba/projection?eventId='+f.scenario.id,{headers})).json();assert.deepEqual(projected.shortlist.selections.map(q=>q.modelProbability),data.games[0].selections.map(q=>q.modelProbability));const audit=await(await fetch(url+'/api/research/shortlist?days=7',{headers})).json();assert.equal(audit.delivered,2);assert.equal(audit.models[0].selections,4);assert.equal(audit.models[0].unresolved,4);assert.equal(audit.models[0].hitRate,null);assert.equal((await fetch(url+'/api/research/shortlist?days=0',{headers})).status,400);
   assert.equal((await fetch(url+'/api/nba/selections?date=2026-02-31',{headers})).status,400);assert.equal((await fetch(url+path+'&family=moneyline',{headers})).status,400);assert.equal((await fetch(url+'/top-selections.js',{headers})).status,200);
  }finally{await new Promise(r=>server.close(r));store.db.close();rmSync(dir,{recursive:true});}
 });
+
+test('delivered rankings expire in the browser and never resurrect server-held prices',()=>{const f=shortlistFixture(),r=mostProbableSelections(f.quotes,f.result,f.scenario,{now:f.now});assert.equal(reviewDeliveredShortlist(r,f.result,f.scenario,f.now).selections.length,4);assert.equal(reviewDeliveredShortlist(r,f.result,f.scenario,f.now+16*60000).selections.length,0);const held={...r,selections:[],reason:'New line not priced'};assert.equal(reviewDeliveredShortlist(held,f.result,f.scenario,f.now).selections.length,0);});

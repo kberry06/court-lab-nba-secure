@@ -8,6 +8,14 @@ const groupKey=q=>JSON.stringify([q.eventId,q.playerId||'',q.market]);
 const identity=q=>JSON.stringify([q.source,q.bookmaker,q.eventId,q.playerId||'',q.market,q.providerMarket,q.selection,q.line,q.price,q.observedAt,q.snapshotId]);
 const approvedMain=q=>q.source==='the-odds-api'&&q.ingestMethod==='approved-provider'&&q.bookmaker==='sportsbet'&&mainMarkets[q.providerMarket]===q.market;
 
+// Recheck time/evidence without resurrecting a selection the server withheld
+// because a newer provider line had not yet been priced.
+export function reviewDeliveredShortlist(delivered,result,scenario,now=Date.now()){
+ if(!delivered.selections.length)return delivered;
+ const reviewed=mostProbableSelections(delivered.selections,result,scenario,{now,currentQuotes:delivered.selections});
+ return {...delivered,selections:reviewed.selections,reason:reviewed.selections.length<delivered.selections.length?(reviewed.reason||'Refresh the matchup for current quotes and injury evidence.'):delivered.reason};
+}
+
 // Rank individual decisive-outcome probabilities. Do not convert the shortlist
 // into a multi probability: player and game outcomes can be correlated.
 export function mostProbableSelections(quotes,result,scenario,{now=Date.now(),limit=4,marketFamily='all',currentQuotes=quotes}={}){

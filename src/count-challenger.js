@@ -19,3 +19,12 @@ export function countChallenger(scenario,incumbent,rotation,artifact,{seed=7381}
  result.players=players.map(p=>{const v=samples.players[p.id],prior=rotation.players.find(x=>x.id===p.id),conditional=Object.fromEntries([...countStats,'minutes'].map(k=>[k,summary(v[k].filter((_,i)=>v.active[i]))]));return {...prior,conditional,thresholds:Object.fromEntries([['points',20],['rebounds',8],['assists',5]].map(([stat,line])=>{const active=v.active.filter(Boolean).length;return [stat,{line,probability:active?v[stat].filter((n,i)=>v.active[i]&&n>=line).length/active:null}];})),...Object.fromEntries([...countStats,'minutes'].map(k=>[k,summary(v[k])]))};});
  result.samples={...samples,scores:incumbent.samples.scores,margin:incumbent.samples.margin,total:incumbent.samples.total};return result;
 }
+
+// Isolate distribution changes from the experimental rotation. Default minutes,
+// participation, seed and game draws stay identical to the linked live model.
+export const DEFAULT_COUNT_VERSION='player-count-default-shadow-1';
+export function defaultCountChallenger(scenario,incumbent,artifact,options){
+ const copy={...incumbent,samples:structuredClone(incumbent.samples)};
+ const result=countChallenger(scenario,incumbent,copy,artifact,options);
+ return {...result,modelVersion:DEFAULT_COUNT_VERSION+(scenario.availabilityInputVersion==='official-injury-review-1'?'-injury-1':''),rotationSource:'Linked incumbent minute draws'};
+}

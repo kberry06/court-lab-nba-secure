@@ -1,0 +1,590 @@
+{
+  "sourceHashes": {
+    "games": "a18b4963e0d8c2547ad77a9accf6b9802a5d8a4959fdf10a851b8ecf93c0a057",
+    "players": "ab27e678f6e27e07e8e5598c9e5b9d4048661042991e13e9b48ac5d8492904a7"
+  },
+  "generatedAt": "2026-12-12T11:20:34.119Z",
+  "games": 60,
+  "models": {
+    "live": {
+      "minutes": {
+        "n": 1203,
+        "mae": 5.332179968923209,
+        "bias": -1.877833490085126,
+        "coverage80": 0.7190357439733999,
+        "intervalScore80": 23.659015043937703
+      },
+      "points": {
+        "n": 1203,
+        "mae": 4.489116770245257,
+        "bias": -0.7705102432683577,
+        "coverage80": 0.6242726517040732,
+        "intervalScore80": 22.4546965918537
+      },
+      "rebounds": {
+        "n": 1203,
+        "mae": 1.8932771486342648,
+        "bias": -0.31762263149845066,
+        "coverage80": 0.7049044056525353,
+        "intervalScore80": 9.10889443059019
+      },
+      "assists": {
+        "n": 1203,
+        "mae": 1.3151903447558753,
+        "bias": -0.1711574909606807,
+        "coverage80": 0.71238570241064,
+        "intervalScore80": 6.559434746467166
+      }
+    },
+    "defaultCount": {
+      "minutes": {
+        "n": 1203,
+        "mae": 5.332179968923209,
+        "bias": -1.877833490085126,
+        "coverage80": 0.7190357439733999,
+        "intervalScore80": 23.659015043937703
+      },
+      "points": {
+        "n": 1203,
+        "mae": 4.4905300061793065,
+        "bias": -0.7714567337226116,
+        "coverage80": 0.7689110556940981,
+        "intervalScore80": 20.07315045719036
+      },
+      "rebounds": {
+        "n": 1203,
+        "mae": 1.8941812181532973,
+        "bias": -0.3194233071847156,
+        "coverage80": 0.8678304239401496,
+        "intervalScore80": 7.975893599334996
+      },
+      "assists": {
+        "n": 1203,
+        "mae": 1.318895847135237,
+        "bias": -0.1716108894622828,
+        "coverage80": 0.9077306733167082,
+        "intervalScore80": 5.341645885286783
+      }
+    },
+    "minuteTilt": {
+      "minutes": {
+        "n": 1203,
+        "mae": 5.269182821271307,
+        "bias": -1.747439227788893,
+        "coverage80": 0.7323358270989194,
+        "intervalScore80": 23.703257291390425
+      },
+      "points": {
+        "n": 1203,
+        "mae": 4.481713255264992,
+        "bias": -0.7168990247000752,
+        "coverage80": 0.6334164588528678,
+        "intervalScore80": 22.281795511221944
+      },
+      "rebounds": {
+        "n": 1203,
+        "mae": 1.891629204898718,
+        "bias": -0.2963941019270832,
+        "coverage80": 0.7049044056525353,
+        "intervalScore80": 9.177888611803823
+      },
+      "assists": {
+        "n": 1203,
+        "mae": 1.3096768863908237,
+        "bias": -0.14595272096950443,
+        "coverage80": 0.7073981712385703,
+        "intervalScore80": 6.566084788029925
+      }
+    }
+  },
+  "fits": [
+    {
+      "eventId": 401359836,
+      "season": 2022,
+      "priorGames": 12,
+      "alpha": 0.1,
+      "mae": 5.654291481373076,
+      "n": 239
+    },
+    {
+      "eventId": 401359838,
+      "season": 2022,
+      "priorGames": 12,
+      "alpha": 0.1,
+      "mae": 5.654291481373076,
+      "n": 239
+    },
+    {
+      "eventId": 401359917,
+      "season": 2022,
+      "priorGames": 12,
+      "alpha": 0.1,
+      "mae": 5.654291481373076,
+      "n": 239
+    },
+    {
+      "eventId": 401359996,
+      "season": 2022,
+      "priorGames": 12,
+      "alpha": 0.1,
+      "mae": 5.654291481373076,
+      "n": 239
+    },
+    {
+      "eventId": 401360026,
+      "season": 2022,
+      "priorGames": 12,
+      "alpha": 0.1,
+      "mae": 5.654291481373076,
+      "n": 239
+    },
+    {
+      "eventId": 401360081,
+      "season": 2022,
+      "priorGames": 12,
+      "alpha": 0.1,
+      "mae": 5.654291481373076,
+      "n": 239
+    },
+    {
+      "eventId": 401360167,
+      "season": 2022,
+      "priorGames": 12,
+      "alpha": 0.1,
+      "mae": 5.654291481373076,
+      "n": 239
+    },
+    {
+      "eventId": 401360286,
+      "season": 2022,
+      "priorGames": 12,
+      "alpha": 0.1,
+      "mae": 5.654291481373076,
+      "n": 239
+    },
+    {
+      "eventId": 401360345,
+      "season": 2022,
+      "priorGames": 12,
+      "alpha": 0.1,
+      "mae": 5.654291481373076,
+      "n": 239
+    },
+    {
+      "eventId": 401360377,
+      "season": 2022,
+      "priorGames": 12,
+      "alpha": 0.1,
+      "mae": 5.654291481373076,
+      "n": 239
+    },
+    {
+      "eventId": 401360789,
+      "season": 2022,
+      "priorGames": 12,
+      "alpha": 0.1,
+      "mae": 5.654291481373076,
+      "n": 239
+    },
+    {
+      "eventId": 401360914,
+      "season": 2022,
+      "priorGames": 12,
+      "alpha": 0.1,
+      "mae": 5.654291481373076,
+      "n": 239
+    },
+    {
+      "eventId": 401468255,
+      "season": 2023,
+      "priorGames": 24,
+      "alpha": 0.1,
+      "mae": 5.337781869239808,
+      "n": 484
+    },
+    {
+      "eventId": 401468305,
+      "season": 2023,
+      "priorGames": 24,
+      "alpha": 0.1,
+      "mae": 5.337781869239808,
+      "n": 484
+    },
+    {
+      "eventId": 401468347,
+      "season": 2023,
+      "priorGames": 24,
+      "alpha": 0.1,
+      "mae": 5.337781869239808,
+      "n": 484
+    },
+    {
+      "eventId": 401468373,
+      "season": 2023,
+      "priorGames": 24,
+      "alpha": 0.1,
+      "mae": 5.337781869239808,
+      "n": 484
+    },
+    {
+      "eventId": 401468687,
+      "season": 2023,
+      "priorGames": 24,
+      "alpha": 0.1,
+      "mae": 5.337781869239808,
+      "n": 484
+    },
+    {
+      "eventId": 401468923,
+      "season": 2023,
+      "priorGames": 24,
+      "alpha": 0.1,
+      "mae": 5.337781869239808,
+      "n": 484
+    },
+    {
+      "eventId": 401468942,
+      "season": 2023,
+      "priorGames": 24,
+      "alpha": 0.1,
+      "mae": 5.337781869239808,
+      "n": 484
+    },
+    {
+      "eventId": 401469221,
+      "season": 2023,
+      "priorGames": 24,
+      "alpha": 0.1,
+      "mae": 5.337781869239808,
+      "n": 484
+    },
+    {
+      "eventId": 401469278,
+      "season": 2023,
+      "priorGames": 24,
+      "alpha": 0.1,
+      "mae": 5.337781869239808,
+      "n": 484
+    },
+    {
+      "eventId": 401469294,
+      "season": 2023,
+      "priorGames": 24,
+      "alpha": 0.1,
+      "mae": 5.337781869239808,
+      "n": 484
+    },
+    {
+      "eventId": 401469301,
+      "season": 2023,
+      "priorGames": 24,
+      "alpha": 0.1,
+      "mae": 5.337781869239808,
+      "n": 484
+    },
+    {
+      "eventId": 401469345,
+      "season": 2023,
+      "priorGames": 24,
+      "alpha": 0.1,
+      "mae": 5.337781869239808,
+      "n": 484
+    },
+    {
+      "eventId": 401584742,
+      "season": 2024,
+      "priorGames": 36,
+      "alpha": 0.1,
+      "mae": 5.286768114373457,
+      "n": 714
+    },
+    {
+      "eventId": 401584788,
+      "season": 2024,
+      "priorGames": 36,
+      "alpha": 0.1,
+      "mae": 5.286768114373457,
+      "n": 714
+    },
+    {
+      "eventId": 401584829,
+      "season": 2024,
+      "priorGames": 36,
+      "alpha": 0.1,
+      "mae": 5.286768114373457,
+      "n": 714
+    },
+    {
+      "eventId": 401584853,
+      "season": 2024,
+      "priorGames": 36,
+      "alpha": 0.1,
+      "mae": 5.286768114373457,
+      "n": 714
+    },
+    {
+      "eventId": 401584883,
+      "season": 2024,
+      "priorGames": 36,
+      "alpha": 0.1,
+      "mae": 5.286768114373457,
+      "n": 714
+    },
+    {
+      "eventId": 401616466,
+      "season": 2024,
+      "priorGames": 36,
+      "alpha": 0.1,
+      "mae": 5.286768114373457,
+      "n": 714
+    },
+    {
+      "eventId": 401585095,
+      "season": 2024,
+      "priorGames": 36,
+      "alpha": 0.1,
+      "mae": 5.286768114373457,
+      "n": 714
+    },
+    {
+      "eventId": 401585143,
+      "season": 2024,
+      "priorGames": 36,
+      "alpha": 0.1,
+      "mae": 5.286768114373457,
+      "n": 714
+    },
+    {
+      "eventId": 401585166,
+      "season": 2024,
+      "priorGames": 36,
+      "alpha": 0.1,
+      "mae": 5.286768114373457,
+      "n": 714
+    },
+    {
+      "eventId": 401585304,
+      "season": 2024,
+      "priorGames": 36,
+      "alpha": 0.1,
+      "mae": 5.286768114373457,
+      "n": 714
+    },
+    {
+      "eventId": 401585674,
+      "season": 2024,
+      "priorGames": 36,
+      "alpha": 0.1,
+      "mae": 5.286768114373457,
+      "n": 714
+    },
+    {
+      "eventId": 401585777,
+      "season": 2024,
+      "priorGames": 36,
+      "alpha": 0.1,
+      "mae": 5.286768114373457,
+      "n": 714
+    },
+    {
+      "eventId": 401704757,
+      "season": 2025,
+      "priorGames": 48,
+      "alpha": 0.1,
+      "mae": 5.324573390282713,
+      "n": 964
+    },
+    {
+      "eventId": 401704766,
+      "season": 2025,
+      "priorGames": 48,
+      "alpha": 0.1,
+      "mae": 5.324573390282713,
+      "n": 964
+    },
+    {
+      "eventId": 401703401,
+      "season": 2025,
+      "priorGames": 48,
+      "alpha": 0.1,
+      "mae": 5.324573390282713,
+      "n": 964
+    },
+    {
+      "eventId": 401736807,
+      "season": 2025,
+      "priorGames": 48,
+      "alpha": 0.1,
+      "mae": 5.324573390282713,
+      "n": 964
+    },
+    {
+      "eventId": 401705152,
+      "season": 2025,
+      "priorGames": 48,
+      "alpha": 0.1,
+      "mae": 5.324573390282713,
+      "n": 964
+    },
+    {
+      "eventId": 401705310,
+      "season": 2025,
+      "priorGames": 48,
+      "alpha": 0.1,
+      "mae": 5.324573390282713,
+      "n": 964
+    },
+    {
+      "eventId": 401705425,
+      "season": 2025,
+      "priorGames": 48,
+      "alpha": 0.1,
+      "mae": 5.324573390282713,
+      "n": 964
+    },
+    {
+      "eventId": 401705440,
+      "season": 2025,
+      "priorGames": 48,
+      "alpha": 0.1,
+      "mae": 5.324573390282713,
+      "n": 964
+    },
+    {
+      "eventId": 401705521,
+      "season": 2025,
+      "priorGames": 48,
+      "alpha": 0.1,
+      "mae": 5.324573390282713,
+      "n": 964
+    },
+    {
+      "eventId": 401705648,
+      "season": 2025,
+      "priorGames": 48,
+      "alpha": 0.1,
+      "mae": 5.324573390282713,
+      "n": 964
+    },
+    {
+      "eventId": 401705684,
+      "season": 2025,
+      "priorGames": 48,
+      "alpha": 0.1,
+      "mae": 5.324573390282713,
+      "n": 964
+    },
+    {
+      "eventId": 401705726,
+      "season": 2025,
+      "priorGames": 48,
+      "alpha": 0.1,
+      "mae": 5.324573390282713,
+      "n": 964
+    },
+    {
+      "eventId": 401809968,
+      "season": 2026,
+      "priorGames": 60,
+      "alpha": 0.1,
+      "mae": 5.211732403772295,
+      "n": 1200
+    },
+    {
+      "eventId": 401810170,
+      "season": 2026,
+      "priorGames": 60,
+      "alpha": 0.1,
+      "mae": 5.211732403772295,
+      "n": 1200
+    },
+    {
+      "eventId": 401810303,
+      "season": 2026,
+      "priorGames": 60,
+      "alpha": 0.1,
+      "mae": 5.211732403772295,
+      "n": 1200
+    },
+    {
+      "eventId": 401810354,
+      "season": 2026,
+      "priorGames": 60,
+      "alpha": 0.1,
+      "mae": 5.211732403772295,
+      "n": 1200
+    },
+    {
+      "eventId": 401810418,
+      "season": 2026,
+      "priorGames": 60,
+      "alpha": 0.1,
+      "mae": 5.211732403772295,
+      "n": 1200
+    },
+    {
+      "eventId": 401810464,
+      "season": 2026,
+      "priorGames": 60,
+      "alpha": 0.1,
+      "mae": 5.211732403772295,
+      "n": 1200
+    },
+    {
+      "eventId": 401810578,
+      "season": 2026,
+      "priorGames": 60,
+      "alpha": 0.1,
+      "mae": 5.211732403772295,
+      "n": 1200
+    },
+    {
+      "eventId": 401810728,
+      "season": 2026,
+      "priorGames": 60,
+      "alpha": 0.1,
+      "mae": 5.211732403772295,
+      "n": 1200
+    },
+    {
+      "eventId": 401810840,
+      "season": 2026,
+      "priorGames": 60,
+      "alpha": 0.1,
+      "mae": 5.211732403772295,
+      "n": 1200
+    },
+    {
+      "eventId": 401810856,
+      "season": 2026,
+      "priorGames": 60,
+      "alpha": 0.1,
+      "mae": 5.211732403772295,
+      "n": 1200
+    },
+    {
+      "eventId": 401811001,
+      "season": 2026,
+      "priorGames": 60,
+      "alpha": 0.1,
+      "mae": 5.211732403772295,
+      "n": 1200
+    },
+    {
+      "eventId": 401811022,
+      "season": 2026,
+      "priorGames": 60,
+      "alpha": 0.1,
+      "mae": 5.211732403772295,
+      "n": 1200
+    }
+  ],
+  "promoted": false,
+  "limitations": [
+    "Previously inspected regular-season archive and prior-roster proxies; this is development research, not untouched validation.",
+    "Each test season uses count parameters and role-tilt choice from earlier seasons only. Role tilt fits deterministic minute error; final results evaluate 10,000 draws and allocated player statistics.",
+    "Same observed positive-minute cohort, missing records excluded. Actual minutes are outcomes, never forecast inputs.",
+    "No historical main-line quotes or verified pregame injury archive. Wider intervals do not establish main-line calibration or ROI.",
+    "No automatic promotion; prospective same-input performance and no point-error regression are required."
+  ]
+}

@@ -2,9 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {demoScenario} from '../src/demo.js';
 import {simulate,rng,normal} from '../src/model.js';
-import {countChallenger} from '../src/count-challenger.js';
+import {countChallenger,defaultCountChallenger,DEFAULT_COUNT_VERSION} from '../src/count-challenger.js';
 import {COUNT_VERSION,fitCountModel,validateCountModel,poisson,scoreAllocation,rateShocks} from '../src/player-count-model.js';
 const parameters={version:COUNT_VERSION,shadowOnly:true,trainingLastSettledAt:'2026-04-01T00:00:00Z',cases:1000,lower:[[.4,0,0],[.1,.3,0],[.05,.05,.4]],rateCorrection:{points:1,rebounds:1,assists:1}};
+test('default-based distribution challenger isolates uncertainty from minutes and does not mutate live draws',()=>{
+ const s=demoScenario();s.teams[0].players[0].availability=0;
+ const live=simulate(s,{seed:42}),before=structuredClone(live),candidate=defaultCountChallenger(s,live,parameters);
+ assert.deepEqual(live,before);assert.equal(candidate.modelVersion,DEFAULT_COUNT_VERSION);assert.equal(candidate.shadowOnly,true);assert.equal(candidate.distributionValidated,false);
+ for(const p of live.players){const q=candidate.players.find(q=>q.id===p.id);assert.deepEqual(q.conditional.minutes,p.conditional.minutes);assert.equal(q.appearanceProbability,p.appearanceProbability);assert.deepEqual(candidate.samples.players[p.id].active,live.samples.players[p.id].active);}
+ for(let d=0;d<10000;d++)for(let side=0;side<2;side++)assert.equal(s.teams[side].players.reduce((n,p)=>n+candidate.samples.players[p.id].points[d],0),live.samples.scores[side][d]);
+});
 test('count sampler preserves means and learned positive joint rate variation',()=>{
  const random=rng(8381),n=40000;let sum=0,squares=0,x=0,y=0,xy=0;
  for(let i=0;i<n;i++){const value=poisson(5,random),v=rateShocks(parameters.lower,random,normal);sum+=value;squares+=value*value;x+=v[0];y+=v[1];xy+=v[0]*v[1];}
