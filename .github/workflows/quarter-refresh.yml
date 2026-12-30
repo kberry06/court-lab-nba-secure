@@ -1,0 +1,25 @@
+name: Refresh quarter model
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 15 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: quarter-model-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas==2.2.3 pyarrow==19.0.1
+      - run: python scripts/quarter_build.py --year 2027
+      - run: |
+          git config user.name "court-lab-refresh[bot]"
+          git config user.email "court-lab-refresh[bot]@users.noreply.github.com"
+          git add public/quarter-lab-data.json
+          git diff --cached --quiet || (git commit -m "Refresh NBA quarter research snapshot" && git push)
